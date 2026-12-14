@@ -1,0 +1,246 @@
+USE eduvioleta;
+
+-- 8.1) COMUNIDADES AUTÓNOMAS (identificadores internos del proyecto)
+INSERT INTO comunidad_autonoma (id_comunidad, nombre) VALUES
+(1, 'Andalucía'),
+(2, 'Aragón'),
+(3, 'Principado de Asturias'),
+(4, 'Illes Balears'),
+(5, 'Canarias'),
+(6, 'Cantabria'),
+(7, 'Castilla y León'),
+(8, 'Castilla-La Mancha'),
+(9, 'Catalunya'),
+(10, 'Comunitat Valenciana'),
+(11, 'Extremadura'),
+(12, 'Galicia'),
+(13, 'Comunidad de Madrid'),
+(14, 'Región de Murcia'),
+(15, 'Comunidad Foral de Navarra'),
+(16, 'País Vasco'),
+(17, 'La Rioja'),
+(18, 'Ciudad Autónoma de Ceuta'),
+(19, 'Ciudad Autónoma de Melilla');
+
+-- 8.2) PROVINCIAS (Códigos INE oficiales de dos dígitos; INT almacena el valor sin cero inicial)
+INSERT INTO provincia (id_provincia, nombre, fk_comunidad) VALUES
+(2, 'Albacete', 8),
+(3, 'Alicante/Alacant', 10),
+(4, 'Almería', 1),
+(1, 'Araba/Álava', 16),
+(33, 'Asturias', 3),
+(5, 'Ávila', 7),
+(6, 'Badajoz', 11),
+(7, 'Balears, Illes', 4),
+(8, 'Barcelona', 9),
+(48, 'Bizkaia', 16),
+(9, 'Burgos', 7),
+(10, 'Cáceres', 11),
+(11, 'Cádiz', 1),
+(39, 'Cantabria', 6),
+(12, 'Castellón/Castelló', 10),
+(51, 'Ceuta', 18),
+(13, 'Ciudad Real', 8),
+(14, 'Córdoba', 1),
+(15, 'A Coruña', 12),
+(16, 'Cuenca', 8),
+(20, 'Gipuzkoa', 16),
+(17, 'Girona', 9),
+(18, 'Granada', 1),
+(19, 'Guadalajara', 8),
+(21, 'Huelva', 1),
+(22, 'Huesca', 2),
+(23, 'Jaén', 1),
+(24, 'León', 7),
+(25, 'Lleida', 9),
+(27, 'Lugo', 12),
+(28, 'Madrid', 13),
+(29, 'Málaga', 1),
+(52, 'Melilla', 19),
+(30, 'Murcia', 14),
+(31, 'Navarra', 15),
+(32, 'Ourense', 12),
+(34, 'Palencia', 7),
+(35, 'Las Palmas', 5),
+(36, 'Pontevedra', 12),
+(26, 'La Rioja', 17),
+(37, 'Salamanca', 7),
+(38, 'Santa Cruz de Tenerife', 5),
+(40, 'Segovia', 7),
+(41, 'Sevilla', 1),
+(42, 'Soria', 7),
+(43, 'Tarragona', 9),
+(44, 'Teruel', 2),
+(45, 'Toledo', 8),
+(46, 'Valencia/València', 10),
+(47, 'Valladolid', 7),
+(49, 'Zamora', 7),
+(50, 'Zaragoza', 2);
+
+-- 8.3) MUNICIPIOS DE CATALUÑA (Códigos INE de 5 dígitos; INT omite el cero inicial cuando corresponde)
+-- PROVINCIA BARCELONA (id_provincia = 8)
+INSERT INTO municipio (id_municipio, nombre, fk_provincia) VALUES
+(8019, 'Barcelona', 8),
+(8101, 'L''Hospitalet de Llobregat', 8),
+(8015, 'Badalona', 8),
+(8279, 'Terrassa', 8),
+(8187, 'Sabadell', 8),
+(8245, 'Santa Coloma de Gramenet', 8),
+(8096, 'Cornellà de Llobregat', 8),
+(8169, 'Sant Cugat del Vallès', 8),
+(8266, 'Sant Boi de Llobregat', 8),
+(8121, 'Mataró', 8),
+(8102, 'Manresa', 8),
+(8124, 'Mollet del Vallès', 8),
+(8073, 'Esplugues de Llobregat', 8),
+(8184, 'Rubí', 8),
+(8270, 'Vilanova i la Geltrú', 8),
+(8089, 'Gavà', 8),
+(8200, 'Sant Feliu de Llobregat', 8),
+(8113, 'Martorell', 8),
+(8056, 'Castelldefels', 8),
+(8030, 'Cerdanyola del Vallès', 8),
+(8132, 'Granollers', 8),
+(8155, 'El Prat de Llobregat', 8),
+(8211, 'Sant Joan Despí', 8),
+(8035, 'Vic', 8),
+(8221, 'Sant Pere de Ribes', 8),
+(8011, 'Arenys de Mar', 8),
+(8067, 'Igualada', 8),
+(8248, 'Sant Adrià de Besòs', 8),
+(8006, 'Argentona', 8),
+(8194, 'Sant Andreu de la Barca', 8),
+(8171, 'Ripollet', 8),
+(8217, 'Sant Vicenç dels Horts', 8),
+(8252, 'Sitges', 8),
+(8108, 'Montcada i Reixac', 8),
+(8009, 'Badia del Vallès', 8),
+(8198, 'Sant Celoni', 8),
+(8277, 'Vilafranca del Penedès', 8),
+(8125, 'Montgat', 8),
+(8164, 'Premià de Mar', 8),
+(8205, 'Sant Quirze del Vallès', 8),
+(8139, 'Lliçà d''Amunt', 8),
+(8046, 'Canovelles', 8),
+(8142, 'Masnou, El', 8),
+(8181, 'Sant Feliu de Codines', 8),
+(8145, 'Montornès del Vallès', 8),
+(8029, 'Cardedeu', 8),
+(8177, 'Sant Just Desvern', 8),
+(8175, 'Sant Pere de Torelló', 8),
+(8008, 'Artés', 8),
+(8213, 'Sant Martí Sarroca', 8);
+
+-- PROVINCIA TARRAGONA (id_provincia = 43)
+INSERT INTO municipio (id_municipio, nombre, fk_provincia) VALUES
+(43148, 'Tarragona', 43),
+(43076, 'Reus', 43),
+(43163, 'Tortosa', 43),
+(43012, 'Altafulla', 43),
+(43038, 'Cambrils', 43),
+(43095, 'Salou', 43),
+(43141, 'Valls', 43),
+(43079, 'Roda de Berà', 43),
+(43034, 'Calafell', 43),
+(43082, 'Sant Carles de la Ràpita', 43),
+(43004, 'Amposta', 43),
+(43014, 'El Vendrell', 43),
+(43069, 'Mont-roig del Camp', 43),
+(43042, 'Cunit', 43),
+(43136, 'Vila-seca', 43);
+
+-- PROVINCIA LLEIDA (id_provincia = 25)
+INSERT INTO municipio (id_municipio, nombre, fk_provincia) VALUES
+(25120, 'Lleida', 25),
+(25040, 'Balaguer', 25),
+(25127, 'Mollerussa', 25),
+(25217, 'Tàrrega', 25),
+(25203, 'Seu d''Urgell, La', 25),
+(25102, 'Cervera', 25),
+(25072, 'Solsona', 25),
+(25234, 'Tremp', 25),
+(25243, 'Vielha e Mijaran', 25);
+
+-- PROVINCIA GIRONA (id_provincia = 17)
+INSERT INTO municipio (id_municipio, nombre, fk_provincia) VALUES
+(17079, 'Girona', 17),
+(17105, 'Figueres', 17),
+(17095, 'Lloret de Mar', 17),
+(17066, 'Blanes', 17),
+(17044, 'Castelló d''Empúries', 17),
+(17187, 'Roses', 17),
+(17007, 'Amer', 17),
+(17054, 'Olot', 17),
+(17202, 'Salt', 17),
+(17194, 'Sant Feliu de Guíxols', 17),
+(17069, 'Banyoles', 17),
+(17061, 'Begur', 17),
+(17147, 'Palafrugell', 17),
+(17148, 'Palamós', 17),
+(17047, 'Cadaqués', 17);
+
+
+-- 8.4) DEPARTAMENTOS Y CARGOS
+INSERT INTO departamento (nombre, telefono) VALUES
+('Administración', '934000001'), 
+('IT', '934000002'), 
+('Formación', '934000003'), 
+('Secretaría', '934000004'), 
+('Recursos Humanos', '934000005');
+
+INSERT INTO cargo (nombre) VALUES
+('Director'), 
+('Coordinador Pedagógico'), 
+('Docente'), 
+('Administrativo'), 
+('Administrativo Senior');
+
+-- 8.5) FAMILIAS PROFESIONALES, ESPECIALIDADES Y CURSOS
+INSERT INTO familia_profesional (codigo, nombre) VALUES
+('IFCD', 'Informática y Comunicaciones - Desarrollo'),
+('IFCT', 'Informática y Comunicaciones - Técnicas'),
+('ENAA', 'Energía y Agua'),
+('SSCE', 'Servicios Socioculturales'),
+('ADGD', 'Administración y Gestión');
+
+INSERT INTO especialidad (codigo, nombre, horas_totales, fk_familia) VALUES
+('IFCD0153', 'Programación JavaScript con IA', 150, 1),
+('IFCD0210', 'Desarrollo de aplicaciones web', 590, 1),
+('IFCT0210', 'Operación de sistemas informáticos', 600, 2),
+('IFCT0234', 'Posicionamiento web y marketing digital', 150, 2),
+('ENAA01', 'Eficiencia energética en edificios', 300, 3),
+('SSCE01', 'Atención sociosanitaria', 450, 4),
+('ADGD01', 'Gestión administrativa', 400, 5);
+
+INSERT INTO curso (nombre, descripcion, fk_especialidad) VALUES
+('Programador Júnior de JavaScript con IA', 'Curso intensivo de programación JavaScript con aplicación de IA', 1),
+('Desarrollo Full Stack con Node.js', 'Desarrollo completo de aplicaciones web con Node.js', 2),
+('Administrador de Sistemas Linux', 'Administración de sistemas operativos Linux', 3),
+('Community Manager con IA', 'Gestión de redes sociales con herramientas de IA', 4),
+('Técnico en Eficiencia Energética', 'Técnicas de eficiencia energética en edificios', 5),
+('Auxiliar de Atención Sociosanitaria', 'Atención a personas en situación de dependencia', 6),
+('Asistente Administrativo', 'Gestión administrativa de empresas', 7);
+
+-- 8.6) AULAS FÍSICAS REALES DEL CIFO LA VIOLETA (SEGÚN SEÑALÉTICA)
+INSERT INTO aula_fisica (numero_aula, capacidad_maxima, tiene_proyector, tiene_ordenadores, estado) VALUES
+('I-10', 20, TRUE, TRUE, 'Activa'), 
+('I-11', 4, FALSE, FALSE, 'Activa'), 
+('I-12', 20, TRUE, TRUE, 'Activa'),
+('I-13', 8, FALSE, FALSE, 'Activa'), 
+('I-21', 20, TRUE, TRUE, 'Activa'), 
+('I-22', 20, TRUE, TRUE, 'Activa'),
+('I-31', 20, TRUE, TRUE, 'Activa'), 
+('I-32', 20, TRUE, TRUE, 'Activa'), 
+('I-41', 20, TRUE, TRUE, 'Activa'),
+('I-42', 20, TRUE, TRUE, 'Activa'), 
+('I-51', 20, TRUE, TRUE, 'Mantenimiento'),
+('S-10', 25, TRUE, FALSE, 'Activa'), 
+('S-11', 25, TRUE, FALSE, 'Activa'), 
+('S-20', 30, TRUE, FALSE, 'Activa'),
+('S-30', 15, TRUE, TRUE, 'Activa'), 
+('S-31', 20, TRUE, TRUE, 'Activa'), 
+('S-32', 10, FALSE, FALSE, 'Activa'),
+('S-40', 12, FALSE, FALSE, 'Activa'), 
+('S-41', 20, TRUE, FALSE, 'Activa'), 
+('S-50', 20, TRUE, FALSE, 'Activa'), 
+('S-51', 20, TRUE, FALSE, 'Activa');
